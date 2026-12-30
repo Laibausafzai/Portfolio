@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@theme {
+  --color-ink:#100b1f; --color-panel:#1b1433; --color-line:#3a2d63;
+  --color-snow:#e9ecf5; --color-mist:#a3aec8; --color-lapis:#5eead4; --color-saffron:#ff8a65;
+  --font-display:Unbounded,system-ui,sans-serif; --font-sans:Manrope,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{@apply bg-ink text-snow font-sans text-lg leading-relaxed antialiased}
+h1,h2,h3{@apply font-display tracking-tight}
+:focus-visible{outline:2px solid var(--color-saffron);outline-offset:3px}
+.btn{@apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-semibold transition hover:-translate-y-0.5 cursor-pointer}
+.btn-main{@apply bg-saffron text-ink}
+.btn-ghost{@apply border border-line hover:border-lapis}
+.field{@apply mt-1 w-full rounded-lg border border-line bg-ink px-4 py-3}
+.floor::before{content:"";position:absolute;inset:55% -50% -20%;background:linear-gradient(#5eead433 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,#5eead433 1px,transparent 1px) 0 0/48px 100%;transform:perspective(420px) rotateX(62deg);mask-image:linear-gradient(transparent,#000)}
+.depth{text-shadow:1px 1px #5b3fa8,2px 2px #5b3fa8,3px 3px #4a328c,4px 4px #3a2770,5px 5px #2a1c54,10px 14px 24px #0009}
+.scene{perspective:1100px;height:26rem;display:grid;place-items:center}
+.stack{position:relative;width:min(17rem,68vw);height:13rem;transform-style:preserve-3d;transform:rotateX(55deg) rotateZ(calc(-40deg + var(--spin,0deg)));transition:transform .3s ease-out}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;gap:.7rem;padding:1.2rem;border-radius:1rem;border:1px solid var(--c);background:#1b1433e6;box-shadow:-14px 18px 30px #0008;transform:translateZ(calc(var(--i)*5rem - 4rem));animation:float 5s ease-in-out calc(var(--i)*.4s) infinite alternate}
+.layer strong{color:var(--c);font-family:var(--font-display)}
+.layer code{font-size:.75rem}
+.layer span{height:.5rem;width:75%;border-radius:9px;background:var(--c);opacity:.25}
+.layer span:last-child{width:45%}
+@keyframes float{to{translate:0 0 1.2rem}}
+.tilt{position:relative;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffffff24,transparent 55%);transition:opacity .2s}
+.tilt:hover::after{opacity:1}
+.pop{transform:translateZ(28px)}
+.flip{display:block;width:100%;height:10rem;perspective:800px;cursor:pointer}
+.flip-inner{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip:hover .flip-inner,.flip:focus-visible .flip-inner,.flip.on .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:grid;place-items:center;padding:1rem;border-radius:1rem;border:1px solid var(--color-line);background:linear-gradient(150deg,#2a1f4d,#1b1433);box-shadow:0 8px 0 #3a2d63;backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);border-color:var(--color-lapis)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
