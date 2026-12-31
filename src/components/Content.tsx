@@ -1,18 +1,29 @@
-import { ExternalLink, Github } from 'lucide-react'
+import { Code2, ExternalLink, Github, Layers, Smartphone, Trophy } from 'lucide-react'
+import GithubRepos from './GithubRepos'
 import Tilt from './Tilt'
 import Section from './Section'
 import { experience, projects, skills } from '../data/portfolio'
 
+const facts = [
+  { value: `${skills.length}`, label: 'Core technologies', Icon: Code2 },
+  { value: 'React', label: 'With TypeScript', Icon: Layers },
+  { value: 'Responsive', label: 'Mobile to desktop', Icon: Smartphone },
+  { value: 'Open', label: 'To internships', Icon: Trophy },
+]
+
 export function About() {
   return (
-    <Section id="about" title="About me">
-      <div className="grid gap-8 text-mist md:grid-cols-2">
-        <p className="text-2xl leading-relaxed text-snow">I’m a developer who enjoys turning an idea into something people can open, use and understand.</p>
-        <div className="space-y-4">
-          <p>My journey starts with the foundations of the web and continues into component-based development, typed code and server-side JavaScript.</p>
-          <p>I care about readable code, layouts that work on any screen, and interfaces that are easy to use.</p>
-          <p>My goal is to join a team where I can contribute, learn from experienced developers and grow into a well-rounded full-stack developer.</p>
-        </div>
+    <Section id="about" title="I’m passionate about creating digital solutions">
+      <div className="grid gap-10 md:grid-cols-2">
+        <p className="text-mist">I’m a developer who enjoys turning ideas into websites people can use. I focus on clean code and layouts that work on every screen, and my goal is to grow into a strong full-stack developer.</p>
+        <ul className="grid grid-cols-2 gap-6">
+          {facts.map(({ value, label, Icon }) => (
+            <li key={label} className="flex items-center gap-3">
+              <span className="rounded-xl bg-saffron/20 p-3 text-lapis"><Icon size={22} /></span>
+              <span><strong className="block font-display text-lg">{value}</strong><span className="text-sm text-mist">{label}</span></span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   )
@@ -20,17 +31,13 @@ export function About() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <p className="mb-6 text-mist">Hover or tap a card to turn it over.</p>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <Section id="skills" title="Technologies I work with">
+      <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map(([name, use]) => (
           <li key={name}>
-            <button type="button" className="flip" onClick={e => e.currentTarget.classList.toggle('on')}>
-              <span className="flip-inner">
-                <span className="face font-display text-xl font-bold">{name}</span>
-                <span className="face back">{use}</span>
-              </span>
-            </button>
+            <h3 className="font-semibold">{name}</h3>
+            <p className="text-sm text-mist">{use}</p>
+            <div className="mt-2 h-1 rounded bg-gradient-to-r from-[#4f6bff] to-[#9b5cff]" />
           </li>
         ))}
       </ul>
@@ -66,6 +73,7 @@ export function Projects() {
           </Tilt>
         ))}
       </div>
+      <GithubRepos />
     </Section>
   )
 }

@@ -2,6 +2,8 @@
 export const profile = {
   name: 'Khyber Yousafzai',
   title: 'Developer',
+  photo: '',     // e.g. '/photo.png' (put the file in /public)
+  cv: '',        // e.g. '/cv.pdf'
   email: '',     // e.g. 'you@example.com'
   github: '',    // full profile URL
   linkedin: '',  // full profile URL

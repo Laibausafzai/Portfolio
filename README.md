@@ -9,9 +9,9 @@ React, TypeScript, Vite, Tailwind CSS. Needs Node 18+.
 ## Personalise
 Edit `src/data/portfolio.ts`: email, social links, projects, experience.
 
-## Contact form
-Set `VITE_CONTACT_ENDPOINT` (e.g. a Formspree URL) in `.env.local` and in Vercel's environment variables, then redeploy.
-Without it, the form opens the visitor's email app if `profile.email` is set; otherwise it says the message was not sent.
+## Backend
+`api/contact.ts` emails and/or stores messages; `api/github.ts` lists your repositories.
+Copy `.env.example` to `.env.local`, fill it in, and add the same variables in Vercel, then redeploy.
 
 ## Deploy
     git init && git add . && git commit -m "Portfolio"

@@ -3,7 +3,6 @@ import { Github, Linkedin, Mail } from 'lucide-react'
 import Section from './Section'
 import { profile } from '../data/portfolio'
 
-const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT
 const empty = { name: '', email: '', message: '' }
 type Field = keyof typeof empty
 
@@ -21,19 +20,16 @@ export default function Contact() {
     if (values.message.trim().length < 10) found.message = 'Write at least 10 characters.'
     setErrors(found); setStatus(null)
     if (Object.keys(found).length) return
-    if (endpoint) {
-      setSending(true)
-      try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(values) })
-        if (!res.ok) throw new Error()
-        setValues(empty); setStatus({ ok: true, text: 'Message sent. Thank you.' })
-      } catch {
-        setStatus({ ok: false, text: 'Your message was not sent. Check your connection and try again.' })
-      } finally { setSending(false) }
-    } else if (profile.email) {
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent('Portfolio message from ' + values.name)}&body=${encodeURIComponent(values.message + '\n\n' + values.email)}`
-      setStatus({ ok: true, text: 'Not sent yet: finish sending it in your email app. If none opened, email me directly.' })
-    } else setStatus({ ok: false, text: 'Your message was not sent. The contact form isn’t connected yet.' })
+    const company = new FormData(e.target as HTMLFormElement).get('company')
+    setSending(true)
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, company }) })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error)
+      setValues(empty); setStatus({ ok: true, text: 'Message received. Thank you.' })
+    } catch (err) {
+      setStatus({ ok: false, text: err instanceof Error && err.message ? err.message : 'Your message was not sent. Try again.' })
+    } finally { setSending(false) }
   }
 
   const field = (key: Field, label: string) => {
@@ -67,6 +63,7 @@ export default function Contact() {
           </ul>
         </div>
         <form noValidate onSubmit={submit} className="space-y-4 rounded-2xl border border-line bg-panel p-6">
+          <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           {field('name', 'Name')}{field('email', 'Email')}{field('message', 'Message')}
           <button className="btn btn-main disabled:opacity-60" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
           <p role="status" className={status?.ok ? 'text-emerald-300' : 'text-red-300'}>{status?.text}</p>

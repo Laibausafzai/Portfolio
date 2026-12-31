@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-3">
-        <a href="#home" className="font-display font-bold">Khyber Yousafzai</a>
+        <a href="#home" className="font-display font-bold"><span className="text-lapis">&lt;/&gt;</span> Khyber</a>
         <button className="p-2 md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
           {open ? <X /> : <Menu />}
         </button>
@@ -26,10 +26,11 @@ export default function Navbar() {
           {ids.map(id => (
             <li key={id}>
               <a href={`#${id}`} onClick={() => setOpen(false)} aria-current={active === id ? 'location' : undefined}
-                className={`block py-1 capitalize ${active === id ? 'text-saffron' : 'text-mist hover:text-snow'}`}>{id}</a>
+                className={`block py-1 capitalize ${active === id ? 'text-snow underline decoration-saffron decoration-2 underline-offset-8' : 'text-mist hover:text-snow'}`}>{id}</a>
             </li>
           ))}
         </ul>
+        <a href="#contact" className="btn btn-main hidden text-sm lg:inline-flex">Hire me</a>
       </nav>
     </header>
   )

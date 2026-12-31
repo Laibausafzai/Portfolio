@@ -1,38 +1,41 @@
-import type { CSSProperties, PointerEvent } from 'react'
+import { Download } from 'lucide-react'
 import { profile } from '../data/portfolio'
 
-const layers = [
-  { name: 'Node.js', code: "app.get('/api/projects')", color: '#ff8a65' },
-  { name: 'TypeScript', code: 'interface Project { title: string }', color: '#8aa6ff' },
-  { name: 'React', code: '<ProjectCard {...project} />', color: '#5eead4' },
-]
+const tech = [['H5', '#e44d26'], ['CSS', '#2965f1'], ['JS', '#d9b90c'], ['TS', '#3178c6'], ['Re', '#1795b8'], ['No', '#3c873a'], ['Git', '#f05032']]
 
 export default function Hero() {
-  const move = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return
-    e.currentTarget.style.setProperty('--spin', `${(e.clientX / window.innerWidth - 0.5) * 30}deg`)
-  }
   return (
-    <section id="home" onPointerMove={move} className="floor relative overflow-hidden">
-      <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-5 pt-24 pb-12 lg:grid-cols-2">
+    <section id="home" className="bg-[radial-gradient(circle_at_80%_30%,#1b1650,transparent_55%)]">
+      <div className="mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-5 pt-28 pb-16 lg:grid-cols-2">
         <div>
-          <p className="mb-4 text-xl text-lapis">{profile.title}</p>
-          <h1 className="depth text-4xl font-bold leading-tight sm:text-6xl">{profile.name}</h1>
-          <p className="mt-6 max-w-xl text-xl text-mist">I build responsive web interfaces layer by layer, from clean structure to typed components and server basics.</p>
+          <p className="tag">I’m a web developer</p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-6xl">Hi, I’m <span className="text-lapis">{profile.name.split(' ')[0]}</span></h1>
+          <p className="font-display mt-2 text-2xl font-semibold sm:text-4xl">I build things for the web.</p>
+          <p className="mt-5 max-w-lg text-mist">I create responsive, user-friendly web experiences with modern technologies, and I’m always learning more.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-main">View projects</a>
-            <a href="#contact" className="btn btn-ghost">Contact me</a>
+            <a href="#projects" className="btn btn-main">View my work</a>
+            {profile.cv
+              ? <a href={profile.cv} download className="btn btn-ghost">Download CV <Download size={16} /></a>
+              : <span className="btn border border-line text-mist hover:translate-y-0 !cursor-default">CV coming soon</span>}
           </div>
+          <p className="mt-10 text-xs uppercase text-mist">Technologies I work with</p>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {tech.map(([t, color]) => <li key={t} className="grid size-10 place-items-center rounded-lg text-sm font-bold text-white" style={{ background: color }}>{t}</li>)}
+          </ul>
         </div>
-        <div className="scene" aria-hidden="true">
-          <div className="stack">
-            {layers.map((l, i) => (
-              <div key={l.name} className="layer" style={{ '--i': i, '--c': l.color } as CSSProperties}>
-                <strong>{l.name}</strong><code>{l.code}</code>
-                <span /><span />
-              </div>
-            ))}
+        <div className="relative mx-auto w-full max-w-md pb-24">
+          <div className="mx-auto aspect-square w-4/5 overflow-hidden rounded-full bg-gradient-to-br from-[#9b5cff] to-[#20175c]">
+            {profile.photo
+              ? <img src={profile.photo} alt={profile.name} className="size-full object-cover" />
+              : <div className="grid size-full place-items-center font-display text-7xl font-bold" aria-hidden="true">KY</div>}
           </div>
+          <pre className="absolute right-0 bottom-0 overflow-x-auto rounded-xl border border-line bg-panel/95 p-4 text-xs leading-6 text-mist shadow-2xl">
+{`const developer = {
+  name: "Khyber",
+  skills: ["React", "TypeScript"],
+  passion: "Building for the web"
+};`}
+          </pre>
         </div>
       </div>
     </section>
